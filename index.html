@@ -644,119 +644,121 @@
       background: rgb(var(--menu-color, 208,214,224)); margin-left: 0.15vw;
       animation: aura-blink 1s steps(2, start) infinite;
     }
-    #aura-keybind-hud.KBLWrapper, .KBLWrapper {
+    /* === Keybind HUD === */
+    #aura-keybind-hud.keybinds {
       position: fixed !important;
-      display: flex;
+      display: none;
       opacity: 0;
-      left: var(--kbl-x, 82%) !important;
-      top: var(--kbl-y, 3%) !important;
+      visibility: hidden;
+      left: var(--kbl-x, 4%) !important;
+      top: var(--kbl-y, 6%) !important;
       right: auto !important;
-      width: 9.4vw !important;
-      flex-direction: column;
-      font-family: "Montserrat", "Segoe UI", Tahoma, sans-serif !important;
-      border-radius: 0.45vw;
+      width: 172px !important;
+      min-width: 172px;
+      max-width: 172px;
+      border-radius: 9px;
       overflow: hidden;
+      background: rgba(var(--ui-back-r, 7), var(--ui-back-g, 7), var(--ui-back-b, 9), var(--aura-chrome-alpha, 0.78)) !important;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      font-family: "Montserrat", "Segoe UI", Tahoma, sans-serif !important;
+      user-select: none;
       z-index: 2147483002 !important;
       pointer-events: none;
       box-sizing: border-box;
-      background: rgba(32, 32, 34, 0.94);
-      border: 1px solid rgba(255,255,255,0.07);
-      box-shadow: 0 0.2vw 0.8vw rgba(0,0,0,0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
     }
-    #aura-keybind-hud.KBLWrapper.show, .KBLWrapper.show {
-      display: flex !important;
+    #aura-keybind-hud.keybinds.show {
+      display: block !important;
       opacity: 1 !important;
       visibility: visible !important;
     }
-    .KBLWrapper .Header {
-      position: relative;
+    #aura-keybind-hud.keybinds .header {
       display: flex;
-      width: 100%;
-      height: 1.95vw;
-      justify-content: flex-start;
       align-items: center;
-      background-color: rgba(26, 26, 28, 0.98);
-      border-bottom: 0.05vw solid rgba(255,255,255,0.14);
-      gap: 0.5vw;
-      padding: 0 0.7vw;
+      gap: 6.5px;
+      height: 32px;
+      padding: 0 8px;
       box-sizing: border-box;
-    }
-    .KBLWrapper .Header .Icon {
-      margin: 0;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      flex: 0 0 auto;
-    }
-    .KBLWrapper .Header .Icon svg {
-      width: 1.05vw;
-      height: 0.85vw;
-      fill: currentColor;
-      display: block;
-    }
-    .KBLWrapper .Header span {
-      margin-left: 0;
-      font-size: 0.78vw;
-      font-weight: 600;
-      color: #fff;
+      background: transparent;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+      color: rgb(var(--ui-main-r, 208), var(--ui-main-g, 214), var(--ui-main-b, 224));
+      font-size: 13px;
+      font-weight: 700;
       line-height: 1;
     }
-    .KBLWrapper .Header span.Icon { font-size: 0; }
-    .KBLWrapper .Keybinds {
-      position: relative;
-      display: flex;
-      width: 100%;
-      height: auto;
-      justify-content: flex-start;
-      align-items: stretch;
-      flex-direction: column;
-      gap: 0;
-      background-color: transparent;
-      padding: 0.1vw 0;
+    #aura-keybind-hud.keybinds #keybindlist-content {
+      min-height: 0;
+      padding-bottom: 2px;
     }
-    .KBLWrapper .Keybinds .Keybind {
-      position: relative;
+    #aura-keybind-hud.keybinds #keybindlist-content:empty {
+      display: block;
+      min-height: 4px;
+    }
+    #aura-keybind-hud.keybinds .header svg {
+      width: 17px;
+      height: 15px;
+      fill: currentColor;
+      flex: 0 0 auto;
+    }
+    #aura-keybind-hud.keybinds .row {
       display: flex;
-      width: 100%;
-      height: 1.95vw;
-      justify-content: space-between;
       align-items: center;
-      padding: 0 0.7vw;
+      justify-content: space-between;
+      height: 23px;
+      padding: 0 7px;
       box-sizing: border-box;
+      color: rgb(var(--ui-main-r, 208), var(--ui-main-g, 214), var(--ui-main-b, 224));
+      font-size: 12px;
+      font-weight: 700;
     }
-    .KBLWrapper .Keybinds .Keybind .Label {
-      position: static;
-      display: flex;
-      left: auto;
-      font-size: 0.78vw;
-      font-weight: 600;
-      color: #fff;
-      white-space: nowrap;
+    #aura-keybind-hud.keybinds .row .label,
+    #aura-keybind-hud.keybinds .row .state { min-width: 1px; }
+    #aura-keybind-hud.keybinds .row .label {
+      color: rgb(var(--ui-main-r, 208), var(--ui-main-g, 214), var(--ui-main-b, 224));
+      flex: 1 1 auto;
+      min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 74%;
+      white-space: nowrap;
+      padding-right: 4px;
     }
-    .KBLWrapper .Keybinds .Keybind .Elements {
-      position: static;
+    #aura-keybind-hud.keybinds .row .row-end {
       display: flex;
-      right: auto;
-      justify-content: flex-end;
       align-items: center;
-      flex-direction: row;
-      gap: 0.2vw;
-      flex-shrink: 0;
+      justify-content: flex-end;
+      gap: 5px;
+      flex: 0 0 auto;
     }
-    .KBLWrapper .Keybinds .Keybind .Elements span {
-      font-size: 0.78vw;
+    #aura-keybind-hud.keybinds .row .key-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 11px;
       font-weight: 700;
-      color: #fff;
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1;
+      box-sizing: border-box;
     }
-    .KBLWrapper .Keybinds .Keybind .Elements span.off {
-      color: rgba(255,255,255,0.5);
+    #aura-keybind-hud.keybinds .row .state {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    #aura-keybind-hud.keybinds .row .state.off {
+      color: rgba(255, 255, 255, 0.42);
     }
     #live-list-keybinds, .live-list-container, .live-list-container#live-list-keybinds,
     .keybind-list-header, .keybind-list-title, .keybind-list-content, .keybind-list-row,
     .keybindlist-container:not(#aura-keybind-hud),
+    .keybinds:not(#aura-keybind-hud),
     .KBLWrapper:not(#aura-keybind-hud) {
       display: none !important; opacity: 0 !important; visibility: hidden !important;
       pointer-events: none !important;
@@ -826,9 +828,12 @@
     </div>
   </div>
   <div id="aura-player-info"></div>
-  <div id="aura-keybind-hud" class="KBLWrapper">
-    <div class="Header"><span class="Icon"><i data-aura-icon="keyboard"></i></span><span>Keybinds</span></div>
-    <div class="Keybinds" id="keybindlist-content"></div>
+  <div id="aura-keybind-hud" class="keybinds">
+    <div class="header">
+      <svg viewBox="0 0 576 512" aria-hidden="true"><path d="M64 64C28.7 64 0 92.7 0 128V384c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64H64zm16 64h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V144c0-8.8 7.2-16 16-16zM64 240c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V240zm16 80h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V336c0-8.8 7.2-16 16-16zm80-176c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V144zm16 80h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V240c0-8.8 7.2-16 16-16zM160 336c0-8.8 7.2-16 16-16H400c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V336zM272 128h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H272c-8.8 0-16-7.2-16-16V144c0-8.8 7.2-16 16-16zM256 240c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H272c-8.8 0-16-7.2-16-16V240zM368 128h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H368c-8.8 0-16-7.2-16-16V144c0-8.8 7.2-16 16-16zM352 240c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H368c-8.8 0-16-7.2-16-16V240zM464 128h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H464c-8.8 0-16-7.2-16-16V144c0-8.8 7.2-16 16-16zM448 240c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H464c-8.8 0-16-7.2-16-16V240zm16 80h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H464c-8.8 0-16-7.2-16-16V336c0-8.8 7.2-16 16-16z"/></svg>
+      <span>Keybinds</span>
+    </div>
+    <div id="keybindlist-content"></div>
   </div>
   <div id="notification-container"></div>
   <div id="progress-container">
@@ -1753,26 +1758,32 @@
     var kb = document.getElementById("aura-keybind-hud") || document.getElementById("keybindlist-container");
     if (!kb) {
       kb = document.createElement("div");
-      kb.style.top = "3%";
-      kb.style.left = "82%";
       document.body.appendChild(kb);
     }
     kb.id = "aura-keybind-hud";
-    kb.className = "KBLWrapper";
+    kb.classList.remove("KBLWrapper");
+    kb.classList.add("keybinds");
     if (document.body && kb.parentNode !== document.body) document.body.appendChild(kb);
     if (!kb.querySelector("#keybindlist-content")) {
-      kb.innerHTML = '<div class="Header"><span class="Icon">' + auraSvg("keyboard", "") + '</span><span>Keybinds</span></div><div class="Keybinds" id="keybindlist-content"></div>';
+      kb.innerHTML = '<div class="header">' + auraSvg("keyboard", "") + '<span>Keybinds</span></div><div id="keybindlist-content"></div>';
     }
     return kb;
   }
   ensureKeybindHud();
-  function paintBinds(binds) {
-    window.__auraLastBinds = binds || [];
+  function paintBinds(binds, opts) {
+    if (!Array.isArray(binds)) binds = [];
+    window.__auraLastBinds = binds;
     var box = ensureKeybindHud();
     var c = box.querySelector("#keybindlist-content") || document.getElementById("keybindlist-content");
     if (!c || !box) return;
+    var hide = opts === false || (opts && opts.visible === false) || binds.length === 0;
+    if (hide) {
+      box.classList.remove("show");
+      c.innerHTML = "";
+      return;
+    }
     var html = "";
-    (binds || []).forEach(function (b) {
+    binds.forEach(function (b) {
       b = b || {};
       var ty = String(b.type || "");
       var key = esc(b.keyLabel || b.key || b.value || "-");
@@ -1780,17 +1791,12 @@
       var isChk = ty === "checkbox" || ty === "slider-checkbox" || ty === "scrollable-checkbox";
       var left = isChk ? (lab + " (" + key + ")") : lab;
       var right = isChk
-        ? ('<span class="' + (b.checked ? "on" : "off") + '">' + (b.checked ? "ON" : "OFF") + "</span>")
-        : ("<span>" + key + "</span>");
-      html += '<div class="Keybind"><div class="Label">' + left +
-        '</div><div class="Elements">' + right + "</div></div>";
+        ? ('<span class="state ' + (b.checked ? "on" : "off") + '">' + (b.checked ? "ON" : "OFF") + "</span>")
+        : ('<span class="key-pill">' + key + "</span>");
+      html += '<div class="row"><span class="label">' + left + '</span><span class="row-end">' + right + "</span></div>";
     });
     c.innerHTML = html;
     box.classList.add("show");
-    box.style.setProperty("opacity", "1", "important");
-    box.style.setProperty("display", "flex", "important");
-    box.style.setProperty("visibility", "visible", "important");
-    box.style.setProperty("z-index", "2147483645", "important");
   }
   window.__auraPaintBinds = paintBinds;
   var _updLive = window.updateLiveList;
@@ -2011,7 +2017,7 @@
     } else if (a === "showGateToast") {
       if (window.showNotification) window.showNotification("info", "", d.message || "", 3000);
     } else if (a === "displayBinds" || a === "toggleKeybindListUI" || a === "updateKeybindList") {
-      if (d.visible === false) { window.hideLiveList("keybinds"); }
+      if (d.visible === false) { if (window.hideLiveList) window.hideLiveList("keybinds"); }
       else paintBinds(d.binds || d.keybinds || []);
     } else if (a === "displaySpectators" || a === "toggleSpectatorListUI" || a === "updateSpectatorList") {
       if (d.visible === false) { if (window.hideLiveList) window.hideLiveList("spectators"); }
